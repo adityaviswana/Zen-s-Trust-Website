@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <title>Zen's Trust</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --deep-teal: #0b3b40;
+      --teal: #1f8a83;
+      --gold: #c9a24d;
+      --cream: #f6f4ef;
+      --text-dark: #173136;
+      --muted: #6a6a6a;
+      --brown: #8a5a43;
+      --mustard: #d0bf72;
+      --orange: #c98a43;
+      --white: #ffffff;
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      --max-width: 1200px;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: black;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .navbar {
+      background: black;
+      color: var(--white);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 70px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #c9a24d;
+      margin-top: 4px;
+      letter-spacing: 1px;
+
+      background: linear-gradient(180deg,
+          #fff6b7,
+          #d4af37,
+          #b8962e,
+          #fff6b7);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search {
+      font-size: 1.15rem;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-signup {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .section {
+      padding: 64px 24px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--deep-teal);
+      padding: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      height: clamp(400px, calc(100vh - 98px), 650px);
+    }
+
+    .hero-grid>div:first-child {
+      padding-top: 40px;
+      padding-bottom: 40px;
+      padding-left: max(24px, calc((100% - var(--max-width)) / 2));
+      padding-right: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero .image-box {
+      border-radius: 0;
+      box-shadow: none;
+      min-height: 200px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f4f6f8;
+      max-width: 600px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .image-box {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 280px;
+      background: #d8d8d8;
+    }
+
+    .image-box img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-box.hero-fade {
+      position: relative;
+    }
+
+    .image-box.hero-fade::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+          rgba(11, 59, 64, 1) 0%,
+          rgba(11, 59, 64, 0.5) 20%,
+          rgba(11, 59, 64, 0) 50%);
+    }
+
+    .split {
+      background: black;
+    }
+
+    .split .section-title {
+      color: var(--gold);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-text {
+      font-size: 1.05rem;
+      max-width: 560px;
+      color: #f4f6f8;
+    }
+
+    .why-us {
+      background: var(--deep-teal);
+    }
+
+    .why-us .section-title {
+      color: var(--gold);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      padding: 18px 8px;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat-text {
+      font-size: 1.2rem;
+      color: #f4f6f8;
+      max-width: 260px;
+    }
+
+    .solutions {
+      background: black;
+      color: var(--white);
+    }
+
+    .solutions .section-title {
+      color: var(--gold);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: var(--deep-teal);
+      border-radius: 8px;
+      color: var(--white);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-image {
+      height: 220px;
+      background: #ccc;
+    }
+
+    .card-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #f4f6f8;
+    }
+
+    .insights {
+      background: black;
+    }
+
+    .insights p {
+      margin-bottom: 16px;
+      max-width: 1000px;
+      font-size: 1rem;
+    }
+
+    .brand-footer {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 300px;
+    }
+
+    .brand-panel {
+      background: linear-gradient(135deg, #062d32, #0b3b40);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .brand-panel h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .brand-panel p {
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .swatch-1 {
+      background: #0b3b40;
+    }
+
+    .swatch-2 {
+      background: #9a9a63;
+    }
+
+    .swatch-3 {
+      background: #20654f;
+    }
+
+    .swatch-4 {
+      background: #d7c878;
+    }
+
+    .swatch-5 {
+      background: #1f8a83;
+    }
+
+    .swatch-6 {
+      background: #8a513f;
+    }
+
+    .swatch-7 {
+      background: #efefef;
+    }
+
+    .swatch-8 {
+      background: #c98a43;
+    }
+
+    .placeholder-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #f4f6f8;
+    }
+
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .split-grid,
+      .brand-footer,
+      .cards,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid>div:first-child {
+        padding-top: 36px;
+        padding-bottom: 36px;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .palette {
+        min-height: 240px;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .nav-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .section {
+        padding: 48px 20px;
+      }
+
+      .card-image {
+        height: 180px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 0.88rem;
+      }
+
+      .btn {
+        padding: 9px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="Images/logo.png" alt="Zen's Trust Logo">
+        <span class="logo-text">Zen's Trust</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#who-we-are">WHO WE ARE</a></li>
+          <li><a href="#our-services">OUR SERVICES</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="search">⌕</span>
+        <a href="#" class="btn btn-login">LOG IN</a>
+        <a href="#" class="btn btn-signup">SIGN UP</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section hero" id="who-we-are">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Welcome To</div>
+          <h1>ZEN'S TRUST</h1>
+          <p class="hero-sub">NRI Investment Solutions, Indian Roots</p>
+          <p class="placeholder-note">
+            We make investing in India simple, transparent, and secure for NRIs worldwide.
+          </p>
+        </div>
+
+        <div class="image-box hero-fade">
+          <img src="Images/city_skyline_2.jpg" alt="Decorative hero image">
+        </div>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div class="container split-grid">
+        <div>
+          <h2 class="section-title">OUR MISSION</h2>
+          <p class="section-text">
+            To build a future where every Non-Resident Indian has the knowledge,
+            tools, and confidence to achieve complete financial freedom and build
+            a secure legacy through strategic investments back home.
+          </p>
+        </div>
+
+        <div class="image-box">
+          <img src="Images/man_in_window.jpg" alt="Mission section image">
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-us">
+      <div class="container">
+        <h2 class="section-title">WHY US</h2>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number">100</div>
+            <p class="stat-text">How placeholder headline one can capture trust and long-term vision</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">60</div>
+            <p class="stat-text">How placeholder headline two can suggest expertise and tailored support</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">70</div>
+            <p class="stat-text">How placeholder headline three can point to clarity, structure, and care</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solutions" id="our-services">
+      <div class="container">
+        <h2 class="section-title">OUR SOLUTIONS</h2>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80"
+                alt="AI investment placeholder image">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">AI INVESTMENT...</h3>
+              <p class="card-text">
+                Placeholder text for investment-focused features, promos, or value proposition.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80"
+                alt="Personalised advice placeholder image">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">PERSONALISED ADVICE</h3>
+              <p class="card-text">
+                Placeholder text describing tailored guidance, consultation, or premium support.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                alt="Record keeping placeholder image">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">RECORD KEEPING...</h3>
+              <p class="card-text">
+                Placeholder text for reporting, statements, tracking, or document organization.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-footer" id="faq">
+      <div class="brand-panel">
+        <div>
+          <h2>Zen's Trust</h2>
+          <p>NRI Investment Solutions, Indian Roots</p>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="swatch-1"></div>
+        <div class="swatch-2"></div>
+        <div class="swatch-3"></div>
+        <div class="swatch-4"></div>
+        <div class="swatch-5"></div>
+        <div class="swatch-6"></div>
+        <div class="swatch-7"></div>
+        <div class="swatch-8"></div>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>
